@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cita taller - BiciRuta</title>
+  <link rel="stylesheet" href="css/cita.css">
+  <script src="js/cita.js" defer></script>
+
+</head>
+
+<body>
+
+    <header>
+
+        <img src="img/logo_biciruta.png" alt="Logo BiciRuta" width="120">
+
+        <form action="receptor.html" method="get">
+        <label for="buscador">Buscar en la tienda:</label>
+        <input type="search" id="buscador" name="q">
+        <button type="submit">Buscar</button>
+        </form>
+
+    </header>
+
+    <main>
+
+        <h1>Pedir cita en el taller</h1>
+
+        <form action="https://httpbin.org/post" method="post" enctype="multipart/form-data">
+        
+            <fieldset>
+
+                <legend>Datos personales</legend>
+
+                <label for="nombre">Nombre y apellidos:</label>
+                <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="80" autocomplete="name">
+
+                <label for="dni">DNI:</label>
+                <input type="text" id="dni" name="dni" required pattern="[0-9]{8}[A-Za-z]" title="8 cifras y una letra" aria-describedby="ayuda-dni">
+                <small id="ayuda-dni">Formato: 8 cifras y una letra (ej. 12345678Z)</small>
+
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" name="correo" required>
+
+                <label for="telefono">Teléfono móvil:</label>
+                <input type="tel" id="telefono" name="telefono" required pattern="[67][0-9]{8}" title="9 cifras empezando por 6 o 7" aria-describedby="ayuda-tel">
+                <small id="ayuda-tel">Formato: 9 cifras empezando por 6 o 7</small>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Datos de la bicicleta y cita</legend>
+
+                <label for="fecha">Fecha de la cita:</label>
+                <input type="date" id="fecha" name="fecha" required>
+
+                <label for="bici">Tipo de bicicleta:</label>
+                <select id="bici" name="bici" required>
+                <option value="">— Elige una opción —</option>
+                <option value="carretera">Carretera</option>
+                <option value="montana">Montaña</option>
+                <option value="urbana">Urbana</option>
+                </select>
+
+                <label for="km">Km desde la última revisión:</label>
+                <input type="number" id="km" name="km" min="0" max="50000" step="100">
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Servicio y avería</legend>
+
+                <p>Servicio (obligatorio):</p>
+                <input type="radio" id="srv-rev" name="servicio" value="revision" required>
+                <label for="srv-rev">Revisión</label>
+
+                <input type="radio" id="srv-rep" name="servicio" value="reparacion">
+                <label for="srv-rep">Reparación</label>
+
+                <input type="radio" id="srv-aju" name="servicio" value="ajuste">
+                <label for="srv-aju">Ajuste</label>
+
+                <p>Extras (opcional):</p>
+                <input type="checkbox" id="ext-lav" name="extras" value="lavado">
+                <label for="ext-lav">Lavado</label>
+
+                <input type="checkbox" id="ext-rec" name="extras" value="recogida">
+                <label for="ext-rec">Recogida a domicilio</label>
+
+                <label for="averia">Descripción de la avería:</label>
+                <textarea id="averia" name="averia" required minlength="20" maxlength="500"></textarea>
+                <small id="contador">0 / 500 caracteres</small>
+
+                <label for="foto">Foto de la avería (JPG o PNG):</label>
+                <input type="file" id="foto" name="foto" accept="image/jpeg,image/png">
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Cuenta (opcional)</legend>
+                <input type="checkbox" id="crear-cuenta" name="crear_cuenta" value="si">
+                <label for="crear-cuenta">Quiero crear una cuenta</label>
+
+                <fieldset id="grupo-cuenta" disabled>
+                <legend>Datos de acceso</legend>
+                <label for="clave">Contraseña:</label>
+                <input type="password" id="clave" name="clave" required pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" title="Mínimo 8 caracteres con letras y números">
+
+                <label for="clave2">Repite la contraseña:</label>
+                <input type="password" id="clave2" name="clave2" required>
+                </fieldset>
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Confirmación</legend>
+                <input type="checkbox" id="privacidad" name="privacidad" value="aceptada" required>
+                <label for="privacidad">Acepto la política de privacidad</label>
+            </fieldset>
+
+
+            <button type="submit">Solicitar cita</button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>
