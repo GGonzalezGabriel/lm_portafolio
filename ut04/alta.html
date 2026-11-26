@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Darse de alta en ThePowerMBA</title>
+        <script src="js/alta.js" defer></script>
+    </head>
+
+
+    <body>
+
+        <header>
+            <h1>Darse de alta en FP Prometeo by ThePower</h1>
+        </header>
+
+        <main>
+
+            <h2>Escribe tus datos aquí:</h2>
+
+            <form action="https://httpbin.org/post" method="post" enctype="multipart/form-data"> <!-- Se utiliza el metodo POST para poder adjuntar archivos y para que no aparezcan datos confidenciales como el número de telefono o el DNI en la URL -->
+
+                <fieldset>
+
+                    <legend>Datos personales</legend>
+
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" name="nombre" id="nombre" required minlength="3">
+
+                    <label for="apellidos">Apellidos:</label>
+                    <input type="text" name="apellidos" id="apellidos" required>
+                    
+                    <label for="fecha_nacimiento">Fecha de nacimiento:</label>
+                    <input type="date" name="fecha_nacimineto" id="fecha_nacimineto" required>
+
+                    <label for="dni">DNI:</label>
+                    <input type="text" name="dni" id="dni" pattern="[0-9]{8}[A-Za-z]" required>
+
+                    <label for="foto_dni">Adjunta la parte delantera del tu DNI como archivo PDF</label>
+                    <input type="file" name="foto_dni" id="foto_dni" required>
+
+                    <label for="correo">Correo electrónico:</label>
+                    <input type="email" name="correo" id="correo" required>
+
+                    <label for="tlf">Número de teléfono:</label>
+                    <input type="tel" name="tlf" id="tlf" required pattern="[67][0-9]{8}">
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Datos del curso</legend>
+
+                    <label for="num_curso">ID del curso:</label>
+                    <input type="number" name="num_curso" id="num_curso" required min="1" max="61">
+
+                </fieldset>
+
+                <button type="submit">Enviar</button>
+
+            </form>
+
+        </main>
+
+    </body>
+
+
+</html>
